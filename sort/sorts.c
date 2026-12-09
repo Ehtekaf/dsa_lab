@@ -110,3 +110,42 @@ void merge(int arr[], int lb, int mid, int ub)
         arr[k] = temp[k];
     }
 }
+
+int partition(int arr[], int lb, int ub)
+{
+    int pivot = arr[lb];
+    int start = lb;
+    int end = ub;
+
+    while (start < end)
+    {
+        while (arr[start] <= pivot && start <= ub)
+        {
+            start++;
+        }
+        while (arr[end] > pivot)
+        {
+            end--;
+        }
+        if (start < end)
+        {
+            int temp = arr[start];
+            arr[start] = arr[end];
+            arr[end] = temp;
+        }
+    }
+    int temp = arr[end];
+    arr[end] = arr[lb];
+    arr[lb] = arr[end];
+
+    return end;
+}
+void quick_sort(int arr[], int lb, int ub)
+{
+    if (lb < ub)
+    {
+        int loc = partition(arr, lb, ub);
+        quick_sort(arr, lb, loc - 1);
+        quick_sort(arr, loc + 1, ub);
+    }
+}
