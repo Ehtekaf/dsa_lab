@@ -1,0 +1,61 @@
+//Display
+void display(node *list)
+{
+    for (node *ptr = list; ptr != NULL; ptr = ptr->next)
+    {
+        printf("%d ->", ptr->data);
+    }
+    printf("\b\b");
+}
+
+//Prepend
+void prepend(node **list, int data)
+{
+    node *n = (node *)malloc(sizeof(node));
+    n->data = data;
+    //prepend
+    n->next = *list;
+    *list = n;
+}
+
+//Append
+void append(node **list, int data)
+{
+    node *n = (node *)malloc(sizeof(node));
+    if (n == NULL)
+    {
+        return;
+    }
+    n->data = data;
+    n->next = NULL;
+    //if list is empty
+    if (*list == NULL)
+    {
+        *list = n;
+    }
+    else
+    {
+        //traversing
+        for (node *ptr = *list; ptr != NULL; ptr = ptr->next)
+        {
+            if (ptr->next == NULL)
+            {
+                //append
+                ptr->next = n;
+                break;
+            }
+        }
+    }
+}
+
+//Free memory
+void unload(node *list)
+{
+    node *ptr = list;
+    while (ptr != NULL)
+    {
+        node *temp = ptr->next;
+        free(ptr);
+        ptr = temp;
+    }
+}
